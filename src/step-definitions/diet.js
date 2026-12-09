@@ -3,7 +3,8 @@ const { pages } = require('../po');
 
 When('I click add menu button in the Snack card', async function () {
   const btn = pages('diet').snackCard.addMenuBtn;
-  await btn.waitForClickable();
+  await btn.scrollIntoView({ block: 'center' });
+  await btn.waitForClickable({ timeout: 10000 });
   await btn.click();
 });
 
@@ -19,10 +20,14 @@ When('I click {string} button in Add Snack Menu dialog', function (button) {
 
 
 When('I confirm adding the menu in Add Snack Menu dialog', async function () {
-  const { snackCard, addMenuDialog } = pages('diet');
+ const { addMenuDialog,snackCard } = pages('diet');
 
   await addMenuDialog.clickButton('add menu');
-  await addMenuDialog.rootEl.waitForDisplayed({ reverse: true, timeout: 30000 });
+  await addMenuDialog.rootEl.waitForDisplayed({
+    reverse: true,
+    timeout: 30000,
+    timeoutMsg: 'Add Snack Menu dialog did not close after clicking "add menu"',
+  });
 
  
   await snackCard.addMenuBtn.waitForClickable();
