@@ -65,7 +65,7 @@ describe('Fitness Tracker app', () => {
       await dietTab.waitForClickable();
       await dietTab.click();
 
-      const addMenuBtn = pages('diet').dietMenu.addMenuBtn;
+      const addMenuBtn = pages('diet').snackCard.addMenuBtn;
       await addMenuBtn.waitForClickable();
       await expect(addMenuBtn).toHaveText(/add menu/i);
       await addMenuBtn.click();
@@ -79,6 +79,35 @@ describe('Fitness Tracker app', () => {
       await closeBtn.click();
 
       await expect(pages('diet').addMenuDialog.rootEl).not.toBeDisplayed({ wait: 20000 });
+    });
+
+    it('Add a snack on the Diet tab', async () => {
+      const dietTab = pages('diet').tabs.item('diet');
+      await dietTab.waitForClickable();
+      await dietTab.click();
+
+      const addMenuBtn = pages('diet').snackCard.addMenuBtn;
+      await addMenuBtn.waitForClickable();
+      await addMenuBtn.click();
+
+      const dialog = pages('diet').addMenuDialog;
+      await dialog.rootEl.waitForDisplayed();
+      await dialog.waitForOpened();
+
+      const chosenCard = dialog.menuCard('Banana');
+      await chosenCard.waitForClickable();
+      await chosenCard.click();
+      await expect(chosenCard).toHaveElementClass('e-card-select');
+
+      await dialog.submitBtn.waitForClickable();
+      await dialog.submitBtn.click();
+      await expect(dialog.rootEl).not.toBeDisplayed({ wait: 20000 });
+        await addMenuBtn.click();
+        const closeBtn = pages('diet').addMenuDialog.closeBtn;
+      await closeBtn.waitForClickable();
+      await closeBtn.click();
+      await expect(pages('diet').snackCard.rootEl).toHaveText(expect.stringContaining('Banana'));
+      await expect(pages('diet').snackCard.calories).toHaveText(/105\s*kcal/i);
     });
   });
 

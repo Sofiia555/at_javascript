@@ -8,6 +8,7 @@ const SummaryCards = require('./activities/summary-cards.component');
 
 const DietMenu = require('./diet/diet-menu.component');
 const AddMenuDialog = require('./diet/add-menu-dialog.component');
+const SnackCard = require('./diet/snack-card.component');
 
 const Fasting = require('./fasting/fasting.component');
 module.exports = {
@@ -19,5 +20,6 @@ module.exports = {
   SummaryCards,
   DietMenu,
   AddMenuDialog,
-  Fasting
+  Fasting,
+  SnackCard
 };

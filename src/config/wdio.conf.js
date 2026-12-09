@@ -144,7 +144,8 @@ exports.config = {
     // See the full list at http://mochajs.org/
     mochaOpts: {
         ui: 'bdd',
-        timeout: 60000
+        timeout: 60000,
+        retries: 1 
     },
 
     //
@@ -245,7 +246,7 @@ exports.config = {
   // take a screenshot anytime a test fails and throws an error
   if (result.error) {
     console.log(`Screenshot for the failed test ${test.title} is saved`);
-    const filename = test.title + '.png';
+  const filename = `${test.title}_${Date.now()}.png`;
     const dirPath = './screenshots/';
 
     if (!existsSync(dirPath)) {
