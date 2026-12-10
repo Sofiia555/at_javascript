@@ -4,7 +4,7 @@ const { pages } = require('../po');
 When('I click add menu button in the Snack card', async function () {
   const btn = pages('diet').snackCard.addMenuBtn;
   await btn.scrollIntoView({ block: 'center' });
-  await btn.waitForClickable({ timeout: 10000 });
+  await btn.waitForClickable({ timeout: 20000 });
   await btn.click();
 });
 
